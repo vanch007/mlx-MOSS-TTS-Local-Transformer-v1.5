@@ -1,0 +1,610 @@
+{
+  "status": "pass",
+  "generated_at": "2026-06-22T00:02:03+0800",
+  "asr_model": "/Users/vanch/.cache/huggingface/hub/models--mlx-community--Qwen3-ASR-0.6B-8bit/snapshots/89e96d92ba34aca20b3e29fb10cc284097d1219f",
+  "asr_python": "/Users/vanch/.codex/envs/bluestone-mlx-audio/bin/python",
+  "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+  "pass_threshold": {
+    "cer_lte": 0.35
+  },
+  "warmup": {
+    "status": "pass",
+    "elapsed_seconds": 5.2148,
+    "audio_duration_seconds": 2.48,
+    "real_time_factor": 2.1027,
+    "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/_warmup.wav"
+  },
+  "results": [
+    {
+      "name": "direct_chinese",
+      "capability": "direct TTS",
+      "status": "pass",
+      "expected_text": "你好，这是本地语音测试。",
+      "input_text": "你好，这是本地语音测试。",
+      "request": {
+        "text": "你好，这是本地语音测试。",
+        "language": "Chinese",
+        "max_tokens": 40,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/direct_chinese.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/direct_chinese.wav",
+        "elapsed_seconds": 1.7245,
+        "audio_duration_seconds": 2.48,
+        "real_time_factor": 0.6954,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/direct_chinese.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 119040,
+          "token_count": 31,
+          "audio_duration": "00:00:02.480",
+          "real_time_factor": 1.4868535615729743,
+          "processing_time_seconds": 1.667951749986969,
+          "peak_memory_usage": 17.858083282,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "你好，这是本地语音测试。",
+        "elapsed_seconds": 3.6663,
+        "real_time_factor": 1.4783
+      },
+      "content": {
+        "expected_normalized": "你好这是本地语音测试",
+        "actual_normalized": "你好这是本地语音测试",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "direct_english",
+      "capability": "English synthesis",
+      "status": "pass",
+      "expected_text": "This is a local speech test.",
+      "input_text": "This is a local speech test.",
+      "request": {
+        "text": "This is a local speech test.",
+        "language": "English",
+        "max_tokens": 48,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/direct_english.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/direct_english.wav",
+        "elapsed_seconds": 1.3338,
+        "audio_duration_seconds": 1.84,
+        "real_time_factor": 0.7249,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/direct_english.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 88320,
+          "token_count": 23,
+          "audio_duration": "00:00:01.840",
+          "real_time_factor": 1.4243135085724474,
+          "processing_time_seconds": 1.2918504170083907,
+          "peak_memory_usage": 17.858083282,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "This is a local speech test.",
+        "elapsed_seconds": 3.6379,
+        "real_time_factor": 1.9771
+      },
+      "content": {
+        "expected_normalized": "thisisalocalspeechtest",
+        "actual_normalized": "thisisalocalspeechtest",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "code_switch",
+      "capability": "multilingual code-switching",
+      "status": "pass",
+      "expected_text": "你好 MOSS local test.",
+      "input_text": "你好 MOSS local test.",
+      "request": {
+        "text": "你好 MOSS local test.",
+        "language": "Chinese",
+        "max_tokens": 48,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/code_switch.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/code_switch.wav",
+        "elapsed_seconds": 1.301,
+        "audio_duration_seconds": 1.76,
+        "real_time_factor": 0.7392,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/code_switch.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 84480,
+          "token_count": 22,
+          "audio_duration": "00:00:01.760",
+          "real_time_factor": 1.3953165258749214,
+          "processing_time_seconds": 1.2613625420199241,
+          "peak_memory_usage": 17.858083282,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "你好，most local test。",
+        "elapsed_seconds": 3.5799,
+        "real_time_factor": 2.0341
+      },
+      "content": {
+        "expected_normalized": "你好mosslocaltest",
+        "actual_normalized": "你好mostlocaltest",
+        "edit_distance": 1,
+        "cer": 0.0667,
+        "content_similarity": 0.9333,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "pause_markup",
+      "capability": "pause markup passthrough",
+      "status": "pass",
+      "expected_text": "你好。请稍等。继续测试。",
+      "input_text": "你好。[pause 0.2s]请稍等。继续测试。",
+      "request": {
+        "text": "你好。[pause 0.2s]请稍等。继续测试。",
+        "language": "Chinese",
+        "max_tokens": 48,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/pause_markup.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/pause_markup.wav",
+        "elapsed_seconds": 2.2004,
+        "audio_duration_seconds": 3.0,
+        "real_time_factor": 0.7335,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/pause_markup.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 144000,
+          "token_count": 35,
+          "audio_duration": "00:00:03.000",
+          "real_time_factor": 0.7313880136644002,
+          "processing_time_seconds": 2.1941640409932006,
+          "peak_memory_usage": 17.858083282,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "你好，请稍等，继续测试。",
+        "elapsed_seconds": 3.6,
+        "real_time_factor": 1.2
+      },
+      "content": {
+        "expected_normalized": "你好请稍等继续测试",
+        "actual_normalized": "你好请稍等继续测试",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "duration_tokens",
+      "capability": "duration/token control",
+      "status": "pass",
+      "expected_text": "短句测试。",
+      "input_text": "短句测试。",
+      "request": {
+        "text": "短句测试。",
+        "language": "Chinese",
+        "tokens": 12,
+        "max_tokens": 12,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/duration_tokens.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/duration_tokens.wav",
+        "elapsed_seconds": 0.7668,
+        "audio_duration_seconds": 0.96,
+        "real_time_factor": 0.7988,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/duration_tokens.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 46080,
+          "token_count": 12,
+          "audio_duration": "00:00:00.960",
+          "real_time_factor": 1.288551399219522,
+          "processing_time_seconds": 0.7450226669898257,
+          "peak_memory_usage": 17.858083282,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "短句测试。",
+        "elapsed_seconds": 3.6186,
+        "real_time_factor": 3.7694
+      },
+      "content": {
+        "expected_normalized": "短句测试",
+        "actual_normalized": "短句测试",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "style_fields",
+      "capability": "instruction/quality fields",
+      "status": "pass",
+      "expected_text": "请平静地说这一句。",
+      "input_text": "请平静地说这一句。",
+      "request": {
+        "text": "请平静地说这一句。",
+        "language": "Chinese",
+        "instruction": "speak calmly",
+        "quality": "studio",
+        "max_tokens": 40,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/style_fields.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/style_fields.wav",
+        "elapsed_seconds": 1.8618,
+        "audio_duration_seconds": 2.64,
+        "real_time_factor": 0.7052,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/style_fields.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 126720,
+          "token_count": 33,
+          "audio_duration": "00:00:02.640",
+          "real_time_factor": 1.4659663623291685,
+          "processing_time_seconds": 1.800859874987509,
+          "peak_memory_usage": 17.932550098,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "请平静地说这一句。",
+        "elapsed_seconds": 3.6496,
+        "real_time_factor": 1.3824
+      },
+      "content": {
+        "expected_normalized": "请平静地说这一句",
+        "actual_normalized": "请平静地说这一句",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "sound_ambient_fields",
+      "capability": "sound_event/ambient_sound fields",
+      "status": "pass",
+      "expected_text": "环境字段测试。",
+      "input_text": "环境字段测试。",
+      "request": {
+        "text": "环境字段测试。",
+        "language": "Chinese",
+        "sound_event": "none",
+        "ambient_sound": "none",
+        "max_tokens": 20,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/sound_ambient_fields.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/sound_ambient_fields.wav",
+        "elapsed_seconds": 1.0167,
+        "audio_duration_seconds": 1.28,
+        "real_time_factor": 0.7943,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/sound_ambient_fields.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 61440,
+          "token_count": 16,
+          "audio_duration": "00:00:01.280",
+          "real_time_factor": 1.29936756078366,
+          "processing_time_seconds": 0.9850946249789558,
+          "peak_memory_usage": 17.932550098,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "环境字段测试。",
+        "elapsed_seconds": 3.6327,
+        "real_time_factor": 2.838
+      },
+      "content": {
+        "expected_normalized": "环境字段测试",
+        "actual_normalized": "环境字段测试",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "voice_clone_reference",
+      "capability": "zero-shot voice cloning path",
+      "status": "pass",
+      "expected_text": "参考声音测试。",
+      "input_text": "参考声音测试。",
+      "request": {
+        "text": "参考声音测试。",
+        "language": "Chinese",
+        "ref_audio": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/direct_chinese.wav",
+        "ref_text": "你好，这是本地语音测试。",
+        "max_tokens": 40,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/voice_clone_reference.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/voice_clone_reference.wav",
+        "elapsed_seconds": 1.1371,
+        "audio_duration_seconds": 1.36,
+        "real_time_factor": 0.8361,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/voice_clone_reference.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 65280,
+          "token_count": 17,
+          "audio_duration": "00:00:01.360",
+          "real_time_factor": 1.2303492785708086,
+          "processing_time_seconds": 1.1053771670267452,
+          "peak_memory_usage": 17.932550098,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "参考声音测试。",
+        "elapsed_seconds": 3.6781,
+        "real_time_factor": 2.7045
+      },
+      "content": {
+        "expected_normalized": "参考声音测试",
+        "actual_normalized": "参考声音测试",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "continuation_reference",
+      "capability": "continuation mode",
+      "status": "pass",
+      "expected_text": "继续说下一句。",
+      "input_text": "继续说下一句。",
+      "request": {
+        "text": "继续说下一句。",
+        "language": "Chinese",
+        "mode": "continuation",
+        "ref_audio": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/direct_chinese.wav",
+        "ref_text": "你好，这是本地语音测试。",
+        "max_tokens": 48,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/continuation_reference.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/continuation_reference.wav",
+        "elapsed_seconds": 1.137,
+        "audio_duration_seconds": 1.36,
+        "real_time_factor": 0.836,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/continuation_reference.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 65280,
+          "token_count": 17,
+          "audio_duration": "00:00:01.360",
+          "real_time_factor": 1.2283432994265264,
+          "processing_time_seconds": 1.1071823330130428,
+          "peak_memory_usage": 17.932550098,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "继续说下一句。",
+        "elapsed_seconds": 3.6752,
+        "real_time_factor": 2.7023
+      },
+      "content": {
+        "expected_normalized": "继续说下一句",
+        "actual_normalized": "继续说下一句",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "streaming_generation",
+      "capability": "streaming generation",
+      "status": "pass",
+      "expected_text": "流式生成测试。",
+      "input_text": "流式生成测试。",
+      "request": {
+        "text": "流式生成测试。",
+        "language": "Chinese",
+        "stream": true,
+        "streaming_interval": 0.1,
+        "max_tokens": 40,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/streaming_generation.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/streaming_generation.wav",
+        "elapsed_seconds": 1.7901,
+        "audio_duration_seconds": 1.52,
+        "real_time_factor": 1.1777,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/streaming_generation.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 72960,
+          "token_count": 19,
+          "audio_duration": "00:00:01.520",
+          "real_time_factor": 1.175115570406074,
+          "processing_time_seconds": 1.7861756670172326,
+          "peak_memory_usage": 17.932550098,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "流式生成测试。",
+        "elapsed_seconds": 3.6088,
+        "real_time_factor": 2.3742
+      },
+      "content": {
+        "expected_normalized": "流式生成测试",
+        "actual_normalized": "流式生成测试",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "official_aliases",
+      "capability": "OpenAI/SGLang-compatible aliases",
+      "status": "pass",
+      "expected_text": "别名接口测试。",
+      "input_text": "别名接口测试。",
+      "request": {
+        "input": "别名接口测试。",
+        "language": "Chinese",
+        "instructions": "speak clearly",
+        "duration_tokens": 18,
+        "references": [
+          {
+            "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/direct_chinese.wav",
+            "text": "你好，这是本地语音测试。"
+          }
+        ],
+        "max_tokens": 32,
+        "text_temperature": 0,
+        "audio_temperature": 0,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/official_aliases.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/official_aliases.wav",
+        "elapsed_seconds": 1.23,
+        "audio_duration_seconds": 1.44,
+        "real_time_factor": 0.8541,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/official_aliases.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 69120,
+          "token_count": 18,
+          "audio_duration": "00:00:01.439",
+          "real_time_factor": 1.2036731671767855,
+          "processing_time_seconds": 1.19633804197656,
+          "peak_memory_usage": 17.932550098,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "别名接口测试。",
+        "elapsed_seconds": 3.6355,
+        "real_time_factor": 2.5247
+      },
+      "content": {
+        "expected_normalized": "别名接口测试",
+        "actual_normalized": "别名接口测试",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    },
+    {
+      "name": "sampling_controls",
+      "capability": "sampling controls passthrough",
+      "status": "pass",
+      "expected_text": "采样参数测试。",
+      "input_text": "采样参数测试。",
+      "request": {
+        "text": "采样参数测试。",
+        "language": "Chinese",
+        "max_tokens": 40,
+        "do_sample": true,
+        "text_temperature": 1.0,
+        "text_top_p": 1.0,
+        "text_top_k": 50,
+        "audio_temperature": 1.7,
+        "audio_top_p": 0.8,
+        "audio_top_k": 25,
+        "audio_repetition_penalty": 1.0,
+        "seed": 7,
+        "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/sampling_controls.wav"
+      },
+      "generation": {
+        "audio_path": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/sampling_controls.wav",
+        "elapsed_seconds": 1.2016,
+        "audio_duration_seconds": 1.52,
+        "real_time_factor": 0.7905,
+        "model_reported": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/capability_asr/audio/sampling_controls.wav",
+          "model": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 72960,
+          "token_count": 19,
+          "audio_duration": "00:00:01.520",
+          "real_time_factor": 1.3065929257015636,
+          "processing_time_seconds": 1.1633309580211062,
+          "peak_memory_usage": 17.932550098,
+          "status": "pass"
+        }
+      },
+      "asr": {
+        "text": "采样参数测试。",
+        "elapsed_seconds": 3.6475,
+        "real_time_factor": 2.3997
+      },
+      "content": {
+        "expected_normalized": "采样参数测试",
+        "actual_normalized": "采样参数测试",
+        "edit_distance": 0,
+        "cer": 0.0,
+        "content_similarity": 1.0,
+        "content_pass": true
+      },
+      "error": null
+    }
+  ]
+}

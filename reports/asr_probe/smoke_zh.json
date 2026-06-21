@@ -1,0 +1,11 @@
+{
+  "text": "你好。",
+  "segments": [
+    {
+      "text": "你好。",
+      "start": 0.0,
+      "end": 1.0,
+      "duration": 1.0
+    }
+  ]
+}

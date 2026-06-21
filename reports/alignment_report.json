@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-06-21T23:18:02+0800",
+  "parameter_surface": {
+    "status": "pass",
+    "official_model_generate_args": [
+      "input_ids",
+      "attention_mask",
+      "max_new_tokens",
+      "max_new_frames",
+      "do_sample",
+      "text_temperature",
+      "text_top_p",
+      "text_top_k",
+      "audio_temperature",
+      "audio_top_p",
+      "audio_top_k",
+      "audio_repetition_penalty",
+      "temperature",
+      "top_p",
+      "top_k",
+      "repetition_penalty",
+      "use_kv_cache",
+      "n_vq_for_inference",
+      "nq"
+    ],
+    "official_processor_build_user_message_args": [
+      "text",
+      "reference",
+      "instruction",
+      "tokens",
+      "quality",
+      "sound_event",
+      "ambient_sound",
+      "language"
+    ],
+    "mlx_audio_generate_args": [
+      "text",
+      "ref_audio",
+      "ref_text",
+      "prompt_audio_codes",
+      "mode",
+      "stream",
+      "max_tokens"
+    ],
+    "mlx_audio_generate_kwargs": [
+      "ambient_sound",
+      "audio_repetition_penalty",
+      "audio_temperature",
+      "audio_tokenizer_source",
+      "audio_top_k",
+      "audio_top_p",
+      "do_sample",
+      "instruction",
+      "language",
+      "n_vq_for_inference",
+      "quality",
+      "ref_audio_sample_rate",
+      "repetition_penalty",
+      "scene",
+      "sound_event",
+      "streaming_context_frames",
+      "streaming_first_chunk_frames",
+      "streaming_interval",
+      "streaming_use_codec_session",
+      "temperature",
+      "text_repetition_penalty",
+      "text_temperature",
+      "text_top_k",
+      "text_top_p",
+      "tokens",
+      "top_k",
+      "top_p",
+      "use_kv_cache"
+    ],
+    "wrapper_schema_fields": [
+      "ambient_sound",
+      "audio_repetition_penalty",
+      "audio_temperature",
+      "audio_top_k",
+      "audio_top_p",
+      "do_sample",
+      "format",
+      "instruction",
+      "language",
+      "max_tokens",
+      "mode",
+      "model",
+      "output",
+      "quality",
+      "ref_audio",
+      "ref_text",
+      "response_format",
+      "seed",
+      "sound_event",
+      "stream",
+      "stream_format",
+      "streaming_interval",
+      "text",
+      "text_temperature",
+      "text_top_k",
+      "text_top_p",
+      "tokens"
+    ],
+    "expected_wrapper_fields": [
+      "ambient_sound",
+      "audio_repetition_penalty",
+      "audio_temperature",
+      "audio_top_k",
+      "audio_top_p",
+      "do_sample",
+      "instruction",
+      "language",
+      "max_tokens",
+      "mode",
+      "quality",
+      "ref_audio",
+      "ref_text",
+      "response_format",
+      "sound_event",
+      "stream",
+      "stream_format",
+      "streaming_interval",
+      "text",
+      "text_temperature",
+      "text_top_k",
+      "text_top_p",
+      "tokens"
+    ],
+    "missing_schema_fields": [],
+    "alias_smoke": {
+      "status": "pass",
+      "text": "alias text",
+      "instruction": "calm",
+      "tokens": 8,
+      "format": "flac",
+      "ref_audio": "/tmp/ref.wav",
+      "ref_text": "ref",
+      "extra": {}
+    }
+  },
+  "api_matrix": {
+    "status": "pass",
+    "cases": [
+      {
+        "name": "official_alias_input_reference",
+        "status": "pass",
+        "elapsed_seconds": 5.218,
+        "response": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/alignment/official_alias_input_reference.wav",
+          "model": "models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 3840,
+          "token_count": 1,
+          "audio_duration": "00:00:00.080",
+          "real_time_factor": 0.020926128998952413,
+          "processing_time_seconds": 3.8229717500071274,
+          "peak_memory_usage": 16.85880404,
+          "status": "pass"
+        },
+        "wav": {
+          "channels": 2,
+          "sample_rate": 48000,
+          "frames": 3840,
+          "duration_seconds": 0.08
+        }
+      },
+      {
+        "name": "style_duration_markup",
+        "status": "pass",
+        "elapsed_seconds": 0.181,
+        "response": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/alignment/style_duration_markup.wav",
+          "model": "models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 3840,
+          "token_count": 1,
+          "audio_duration": "00:00:00.080",
+          "real_time_factor": 0.45225803874045994,
+          "processing_time_seconds": 0.17689016700023785,
+          "peak_memory_usage": 16.935918736,
+          "status": "pass"
+        },
+        "wav": {
+          "channels": 2,
+          "sample_rate": 48000,
+          "frames": 3840,
+          "duration_seconds": 0.08
+        }
+      },
+      {
+        "name": "sampling_alias_passthrough",
+        "status": "pass",
+        "elapsed_seconds": 0.542,
+        "response": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/alignment/sampling_alias_passthrough.wav",
+          "model": "models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 3840,
+          "token_count": 1,
+          "audio_duration": "00:00:00.080",
+          "real_time_factor": 0.14858421282151785,
+          "processing_time_seconds": 0.5384152089973213,
+          "peak_memory_usage": 16.935918736,
+          "status": "pass"
+        },
+        "wav": {
+          "channels": 2,
+          "sample_rate": 48000,
+          "frames": 3840,
+          "duration_seconds": 0.08
+        }
+      },
+      {
+        "name": "continuation_reference",
+        "status": "pass",
+        "elapsed_seconds": 0.249,
+        "response": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/alignment/continuation_reference.wav",
+          "model": "models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 3840,
+          "token_count": 9,
+          "audio_duration": "00:00:00.080",
+          "real_time_factor": 0.3259596838951895,
+          "processing_time_seconds": 0.24542912498873193,
+          "peak_memory_usage": 17.130424952,
+          "status": "pass"
+        },
+        "wav": {
+          "channels": 2,
+          "sample_rate": 48000,
+          "frames": 3840,
+          "duration_seconds": 0.08
+        }
+      },
+      {
+        "name": "streaming_extra_controls",
+        "status": "pass",
+        "elapsed_seconds": 0.192,
+        "response": {
+          "output": "/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5/outputs/alignment/streaming_extra_controls.wav",
+          "model": "models/MOSS-TTS-Local-Transformer-v1.5",
+          "sample_rate": 48000,
+          "samples": 7680,
+          "token_count": 2,
+          "audio_duration": "00:00:00.160",
+          "real_time_factor": 1.1867854124830046,
+          "processing_time_seconds": 0.18988566599728074,
+          "peak_memory_usage": 17.130424952,
+          "status": "pass"
+        },
+        "wav": {
+          "channels": 2,
+          "sample_rate": 48000,
+          "frames": 7680,
+          "duration_seconds": 0.16
+        }
+      }
+    ]
+  }
+}
