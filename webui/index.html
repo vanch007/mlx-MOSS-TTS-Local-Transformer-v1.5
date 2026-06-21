@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MLX MOSS-TTS Local Transformer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel controls">
+        <div class="titlebar">
+          <h1>MOSS-TTS Local v1.5</h1>
+          <span id="status">idle</span>
+        </div>
+        <label>
+          Text
+          <textarea id="text">Hello, this is MOSS TTS Local Transformer running locally with MLX.</textarea>
+        </label>
+        <div class="grid">
+          <label>
+            Language
+            <input id="language" value="English" />
+          </label>
+          <label>
+            Mode
+            <select id="mode">
+              <option value="generation">generation</option>
+              <option value="continuation">continuation</option>
+            </select>
+          </label>
+          <label>
+            Max tokens
+            <input id="max_tokens" type="number" value="4096" min="1" />
+          </label>
+          <label>
+            Duration tokens
+            <input id="tokens" type="number" min="1" />
+          </label>
+          <label>
+            Text temp
+            <input id="text_temperature" type="number" value="1.0" min="0" step="0.1" />
+          </label>
+          <label>
+            Text top-p
+            <input id="text_top_p" type="number" value="1.0" min="0" max="1" step="0.05" />
+          </label>
+          <label>
+            Text top-k
+            <input id="text_top_k" type="number" value="50" min="0" />
+          </label>
+          <label>
+            Audio temp
+            <input id="audio_temperature" type="number" value="1.7" min="0" step="0.1" />
+          </label>
+          <label>
+            Audio top-p
+            <input id="audio_top_p" type="number" value="0.8" min="0" max="1" step="0.05" />
+          </label>
+          <label>
+            Audio top-k
+            <input id="audio_top_k" type="number" value="25" min="0" />
+          </label>
+          <label>
+            Audio repetition
+            <input id="audio_repetition_penalty" type="number" value="1.0" min="0" step="0.05" />
+          </label>
+          <label>
+            Streaming interval
+            <input id="streaming_interval" type="number" value="2.0" min="0.01" step="0.05" />
+          </label>
+        </div>
+        <div class="toggles">
+          <label>
+            <input id="do_sample" type="checkbox" checked />
+            Sample
+          </label>
+          <label>
+            <input id="stream" type="checkbox" />
+            Stream
+          </label>
+        </div>
+        <label>
+          Reference audio path
+          <input id="ref_audio" placeholder="/absolute/path/to/reference.wav" />
+        </label>
+        <label>
+          Reference text
+          <input id="ref_text" />
+        </label>
+        <details>
+          <summary>Advanced prompt fields</summary>
+          <div class="grid">
+            <label>
+              Instruction
+              <input id="instruction" />
+            </label>
+            <label>
+              Quality
+              <input id="quality" />
+            </label>
+            <label>
+              Sound event
+              <input id="sound_event" />
+            </label>
+            <label>
+              Ambient sound
+              <input id="ambient_sound" />
+            </label>
+          </div>
+        </details>
+        <button id="generate">Generate</button>
+      </section>
+      <section class="panel player">
+        <audio id="audio" controls></audio>
+        <pre id="meta">{}</pre>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
