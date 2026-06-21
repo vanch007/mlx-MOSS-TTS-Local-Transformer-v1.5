@@ -1,0 +1,40 @@
+[project]
+name = "mlx-moss-tts-local-transformer"
+version = "0.1.0"
+description = "Local MLX wrapper, converter audit, API, and WebUI for OpenMOSS MOSS-TTS-Local-Transformer-v1.5."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "huggingface-hub>=0.33",
+  "mlx>=0.28",
+  "mlx-audio",
+  "numpy>=1.26",
+  "pydantic>=2.8",
+  "python-multipart>=0.0.9",
+  "soundfile>=0.12",
+  "transformers>=4.53",
+  "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+mlx-moss-tts = "mlx_moss_tts_local.cli:main"
+mlx-moss-tts-server = "mlx_moss_tts_local.server:main"
+mlx-moss-convert = "mlx_moss_tts_local.convert:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mlx_moss_tts_local"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
