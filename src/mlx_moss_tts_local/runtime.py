@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import os
 import re
 import time
 from dataclasses import dataclass
@@ -14,6 +16,65 @@ from .schema import TTSRequest, TTSResponse
 
 PAUSE_MARKUP_RE = re.compile(r"\[pause\s+([0-9]+(?:\.[0-9]+)?)s\]", re.IGNORECASE)
 SENTENCE_RE = re.compile(r"[^。！？!?.]+[。！？!?.]?")
+
+
+def _audio_tokenizer_candidates(model_path: Path) -> list[Path]:
+    """Return local MOSS codec locations without initiating a Hub download."""
+    candidates: list[Path] = []
+    configured = os.environ.get("MOSS_AUDIO_TOKENIZER_PATH", "").strip()
+    if configured:
+        candidates.append(Path(configured).expanduser())
+    candidates.append(model_path / "audio_tokenizer")
+
+    hub_root = Path(
+        os.environ.get("HF_HUB_CACHE", "~/.cache/huggingface/hub")
+    ).expanduser()
+    cache_dir = hub_root / "models--OpenMOSS-Team--MOSS-Audio-Tokenizer-v2"
+    ref = cache_dir / "refs" / "main"
+    if ref.exists():
+        snapshot = cache_dir / "snapshots" / ref.read_text(encoding="utf-8").strip()
+        candidates.append(snapshot)
+    candidates.extend((cache_dir / "snapshots").glob("*"))
+    return candidates
+
+
+def _missing_audio_tokenizer_shards(path: Path) -> list[str]:
+    """Return declared MOSS codec shards that are absent from a local snapshot."""
+    index_path = path / "model.safetensors.index.json"
+    if not index_path.exists():
+        return [] if (path / "model.safetensors").exists() else ["model.safetensors"]
+    try:
+        payload = json.loads(index_path.read_text(encoding="utf-8"))
+        shards = sorted(set(payload.get("weight_map", {}).values()))
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return ["valid model.safetensors.index.json"]
+    return [shard for shard in shards if not (path / shard).exists()]
+
+
+def resolve_local_audio_tokenizer(model_path: str | Path) -> Path:
+    """Locate a complete MOSS codec snapshot, failing before any network access."""
+    checked: list[Path] = []
+    incomplete: list[tuple[Path, list[str]]] = []
+    for candidate in _audio_tokenizer_candidates(Path(model_path)):
+        candidate = candidate.expanduser()
+        if candidate in checked or not candidate.exists():
+            continue
+        checked.append(candidate)
+        if not (candidate / "config.json").exists():
+            continue
+        missing = _missing_audio_tokenizer_shards(candidate)
+        if not missing:
+            return candidate.resolve()
+        incomplete.append((candidate, missing))
+
+    details = "; ".join(
+        f"{path} missing {', '.join(missing)}" for path, missing in incomplete
+    ) or "no local codec snapshot was found"
+    raise FileNotFoundError(
+        "A complete local MOSS-Audio-Tokenizer-v2 snapshot is required; "
+        "automatic download is disabled. "
+        f"Checked: {details}. Set MOSS_AUDIO_TOKENIZER_PATH to a complete snapshot."
+    )
 
 
 def _to_numpy(audio: Any) -> np.ndarray:
@@ -134,7 +195,14 @@ class TTSRuntime:
             sanitize_proxy_env_for_hf()
             from mlx_audio.tts import load
 
+            audio_tokenizer_path = resolve_local_audio_tokenizer(self.model_ref)
             self._model = load(self.model_ref, lazy=self.lazy, strict=self.strict)
+            # The upstream config stores a Hub repo ID.  Pass the verified local
+            # snapshot through instead so first synthesis cannot silently start
+            # a multi-gigabyte codec download.
+            self._model.config.audio_tokenizer_pretrained_name_or_path = str(
+                audio_tokenizer_path
+            )
         return self._model
 
     def generate(self, request: TTSRequest) -> tuple[Any, TTSResponse]:
