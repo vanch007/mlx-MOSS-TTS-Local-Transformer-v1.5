@@ -203,3 +203,8 @@ Run the capability ASR matrix:
 PYTHONPATH=src /Users/vanch/mlx-audio/.venv/bin/python \
   scripts/run_capability_asr_tests.py
 ```
+
+## Author
+
+- **X (Twitter)**: [@vanchYe](https://x.com/vanchYe) — Mac Local AI / Apple Silicon MLX benchmarks & ports
+- **GitHub**: [vanch007](https://github.com/vanch007)
